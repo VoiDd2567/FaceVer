@@ -15,14 +15,6 @@ It can register people from face photos, store local face embeddings, and identi
 - Clean machine-readable output: person name or `Unknown`
 - No Python, DeepFace, TensorFlow, SQL database, or bundled web UI
 
-## Repository Description
-
-Use this text for the GitHub repo description:
-
-```text
-Lightweight C++ face recognition backend using OpenCV YuNet and SFace, with CLI and local HTTP API for reusable app integration.
-```
-
 ## Requirements
 
 - Windows, Linux, or macOS with a C++17 compiler
@@ -68,7 +60,7 @@ cmake --build build_cpp --config Release
 Train a person:
 
 ```powershell
-build_cpp\Release\facelock_cpp.exe register --name Ivan --images photos\1.jpg photos\2.jpg
+build_cpp\Release\facelock_cpp.exe register --name Smbd --images photos\1.jpg photos\2.jpg
 ```
 
 Identify a face:
@@ -80,7 +72,7 @@ build_cpp\Release\facelock_cpp.exe identify --image photos\test.jpg
 Output:
 
 ```text
-Ivan
+Smbd
 ```
 
 or:
@@ -112,7 +104,7 @@ curl -X POST http://127.0.0.1:8765/identify -H "Content-Type: application/json" 
 Train:
 
 ```powershell
-curl -X POST http://127.0.0.1:8765/train -H "Content-Type: application/json" -d "{\"name\":\"Ivan\",\"image_paths\":[\"C:\\path\\to\\1.jpg\",\"C:\\path\\to\\2.jpg\"]}"
+curl -X POST http://127.0.0.1:8765/train -H "Content-Type: application/json" -d "{\"name\":\"Smbd\",\"image_paths\":[\"C:\\path\\to\\1.jpg\",\"C:\\path\\to\\2.jpg\"]}"
 ```
 
 ## Storage
